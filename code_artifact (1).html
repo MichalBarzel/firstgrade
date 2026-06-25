@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שלום כיתה א' - מדריך אינטראקטיבי להורים</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Assistant & Heebo for modern Hebrew typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Assistant', 'Heebo', sans-serif;
+            background-color: #f7fafc;
+        }
+        .pattern-bg {
+            background-color: #dff6ff;
+            background-image: radial-gradient(#60a5fa 0.75px, transparent 0.75px), radial-gradient(#60a5fa 0.75px, #dff6ff 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            opacity: 0.95;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen pb-16">
+
+    <!-- Header Section -->
+    <header class="pattern-bg py-12 px-4 border-b border-blue-100 text-center relative overflow-hidden">
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-yellow-200 rounded-full blur-2xl opacity-60"></div>
+        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-pink-200 rounded-full blur-2xl opacity-60"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white mb-4 animate-bounce">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> בשעה טובה ובהתרגשות!
+            </span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-blue-950 mb-4 tracking-tight">
+                עולים לכיתה א' בכיף ובביטחון
+            </h1>
+            <p class="text-lg md:text-xl text-blue-900 max-w-2xl mx-auto font-light leading-relaxed">
+                הכנו עבורכם מדריך חווייתי ואינטראקטיבי שיעזור לכם לעשות סדר, להפיג את החששות ולהכין את הילדים (ואת עצמכם!) ברגישות וברוגע.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left Sidebar: Progress & General Tools -->
+        <div class="space-y-6 lg:col-span-1">
+            
+            <!-- Progress Tracker Widget -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-100 card-shadow sticky top-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="award" class="text-yellow-500 w-5 h-5"></i>
+                        מדד ההתקדמות שלנו
+                    </h3>
+                    <span id="progress-percent" class="text-sm font-bold bg-blue-50 text-blue-600 py-1 px-2.5 rounded-full">0%</span>
+                </div>
+                
+                <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+                    סמנו משימות בצ'קליסט המוכנות ובמשחק הילקוט כדי לראות את ההתקדמות שלכם לקראת היום הראשון ללימודים!
+                </p>
+
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden mb-6">
+                    <div id="progress-bar" class="bg-gradient-to-r from-blue-400 to-emerald-400 h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+
+                <!-- Motivation message -->
+                <div id="progress-message" class="p-3 bg-amber-50 rounded-xl border border-amber-100 text-sm text-amber-800 text-center font-medium">
+                    צעד ראשון קטן! בואו נתחיל לסמן משימות למטה.
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-slate-100 flex flex-col gap-2">
+                    <button onclick="window.print()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition flex items-center justify-center gap-2 text-sm">
+                        <i data-lucide="printer" class="w-4 h-4"></i> הדפסת המדריך וסיכום
+                    </button>
+                    <button onclick="resetAllProgress()" class="w-full py-2.5 px-4 bg-transparent hover:bg-rose-50 text-rose-500 hover:text-rose-600 rounded-xl font-medium transition flex items-center justify-center gap-2 text-xs">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> איפוס כל ההתקדמות
+                    </button>
+                </div>
+            </div>
+
+            <!-- Essential Info Widget -->
+            <div class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-3xl p-6 text-white card-shadow relative overflow-hidden">
+                <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-white/10 rounded-full"></div>
+                <h4 class="font-bold text-lg mb-2 flex items-center gap-2">
+                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                    מספרי טלפון חשובים
+                </h4>
+                <p class="text-xs text-blue-100 mb-4">מומלץ לשמור בנייד כבר עכשיו:</p>
+                <ul class="space-y-2.5 text-sm text-blue-50">
+                    <li class="flex justify-between items-center bg-white/10 p-2 rounded-lg">
+                        <span>מחנך/ת הכיתה:</span>
+                        <span class="font-bold">_____</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-white/10 p-2 rounded-lg">
+                        <span>מזכירות בית הספר:</span>
+                        <span class="font-bold">_____</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-white/10 p-2 rounded-lg">
+                        <span>צהרון/הסעות:</span>
+                        <span class="font-bold">_____</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Right Main Column: Dynamic Tools & Information -->
+        <div class="space-y-10 lg:col-span-2">
+
+            <!-- Tab Navigation (Sections) -->
+            <div class="bg-white p-1.5 rounded-2xl border border-slate-100 card-shadow flex gap-1">
+                <button onclick="switchTab('checklist')" id="tab-checklist" class="tab-btn flex-1 py-3 px-2 rounded-xl text-center font-bold text-sm transition-all bg-blue-600 text-white">
+                    <span class="flex items-center justify-center gap-2">
+                        <i data-lucide="check-square" class="w-4 h-4"></i> צ'קליסט מוכנות
+                    </span>
+                </button>
+                <button onclick="switchTab('backpack')" id="tab-backpack" class="tab-btn flex-1 py-3 px-2 rounded-xl text-center font-bold text-sm transition-all text-slate-500 hover:bg-slate-50">
+                    <span class="flex items-center justify-center gap-2">
+                        <i data-lucide="backpack" class="w-4 h-4"></i> מה בילקוט?
+                    </span>
+                </button>
+                <button onclick="switchTab('routine')" id="tab-routine" class="tab-btn flex-1 py-3 px-2 rounded-xl text-center font-bold text-sm transition-all text-slate-500 hover:bg-slate-50">
+                    <span class="flex items-center justify-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4"></i> סדר יום
+                    </span>
+                </button>
+            </div>
+
+            <!-- TAB 1: Checklist Section -->
+            <div id="sec-checklist" class="tab-content space-y-6">
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 card-shadow">
+                    <h2 class="text-2xl font-black text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="p-2 bg-emerald-50 text-emerald-600 rounded-xl"><i data-lucide="clipboard-check" class="w-6 h-6"></i></span>
+                        ארגז הכלים לכיתה א'
+                    </h2>
+                    <p class="text-sm text-slate-500 mb-6">
+                        אלו אינן דרישות חובה נוקשות, אלא מיומנויות שיקלו על הילד/ה להסתגל למסגרת החדשה. סמנו יחד את מה שכבר תרגלתם!
+                    </p>
+
+                    <!-- Category: Independence -->
+                    <div class="mb-8">
+                        <h3 class="text-base font-bold text-blue-800 mb-3 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span> עצמאות והתארגנות אישית
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-blue-100 hover:bg-blue-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">ביקור עצמאי בשירותים</p>
+                                    <p class="text-xs text-slate-500">כולל פתיחת כפתורים, ניגוב ושטיפת ידיים.</p>
+                                </div>
+                            </label>
+
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-blue-100 hover:bg-blue-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">לבוש ונעילת נעליים</p>
+                                    <p class="text-xs text-slate-500">שריכת שרוכים או סגירת סקוטשים עצמאית.</p>
+                                </div>
+                            </label>
+
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-blue-100 hover:bg-blue-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">פתיחה וסגירה של קופסת האוכל</p>
+                                    <p class="text-xs text-slate-500">וודאו שהילד מצליח לפתוח את הקופסה והבקבוק בעצמו.</p>
+                                </div>
+                            </label>
+
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-blue-100 hover:bg-blue-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">ארגון חפצים אישיים</p>
+                                    <p class="text-xs text-slate-500">הכנסת קלמר ומחברת לתיק וסגירת הרוכסן.</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Category: Social & Emotional -->
+                    <div class="mb-8">
+                        <h3 class="text-base font-bold text-emerald-800 mb-3 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> מוכנות רגשית וחברתית
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-emerald-100 hover:bg-emerald-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">בקשת עזרה ממבוגר</p>
+                                    <p class="text-xs text-slate-500">היכולת לגשת למורה או לסייעת ולהסביר מה מציק או חסר.</p>
+                                </div>
+                            </label>
+
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-emerald-100 hover:bg-emerald-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">דחיית סיפוקים והמתנה בתור</p>
+                                    <p class="text-xs text-slate-500">הבנה שלא תמיד מקבלים מענה מיידי באותו הרגע.</p>
+                                </div>
+                            </label>
+
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-emerald-100 hover:bg-emerald-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">התמודדות עם הפסד או קושי</p>
+                                    <p class="text-xs text-slate-500">הבנה שבמשחק או בלמידה יש לפעמים אתגרים, וזה בסדר.</p>
+                                </div>
+                            </label>
+
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-emerald-100 hover:bg-emerald-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">שיתוף פעולה עם קבוצה</p>
+                                    <p class="text-xs text-slate-500">השתתפות במשחק משותף תוך הקשבה לחברים.</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Category: Motor/Cognitive -->
+                    <div>
+                        <h3 class="text-base font-bold text-amber-800 mb-3 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span> מוטוריקה עדינה וקוגניציה
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-amber-100 hover:bg-amber-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">אחיזת עיפרון נכונה</p>
+                                    <p class="text-xs text-slate-500">אחיזת שלוש אצבעות (טריפוד) המאפשרת כתיבה נוחה.</p>
+                                </div>
+                            </label>
+
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-amber-100 hover:bg-amber-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">שימוש בטוח במספריים</p>
+                                    <p class="text-xs text-slate-500">גזירה לאורך קו ישר או קו מעוקל פשוט.</p>
+                                </div>
+                            </label>
+
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-amber-100 hover:bg-amber-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">זיהוי גרפי של השם האישי</p>
+                                    <p class="text-xs text-slate-500">יכולת לזהות את השם שלהם על המדבקות של הספרים והמחברות.</p>
+                                </div>
+                            </label>
+
+                            <label class="checklist-item flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:border-amber-100 hover:bg-amber-50/20 cursor-pointer transition">
+                                <input type="checkbox" class="checklist-checkbox mt-1 w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500" onchange="updateProgress()">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">זיהוי ספרות בסיסי (1-10)</p>
+                                    <p class="text-xs text-slate-500">הכרת הצורה של המספרים ומנייה בסיסית של חפצים.</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 2: Backpack Packing Game -->
+            <div id="sec-backpack" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 card-shadow">
+                    <h2 class="text-2xl font-black text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="p-2 bg-blue-50 text-blue-600 rounded-xl"><i data-lucide="backpack" class="w-6 h-6"></i></span>
+                        מכינים את התיק: משחק אינטראקטיבי
+                    </h2>
+                    <p class="text-sm text-slate-500 mb-6">
+                        מה באמת צריך להיות בתוך הילקוט ומה כדאי להשאיר בבית? לחצו על הפריטים למטה כדי "לארוז" אותם בתיק הווירטואלי ולבדוק את עצמכם!
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                        
+                        <!-- Left side: The Interactive Backpack Visual -->
+                        <div class="bg-blue-50/50 rounded-2xl p-6 border border-blue-100 flex flex-col items-center justify-center text-center relative min-h-[320px]">
+                            <!-- Visual indicator when backpack is empty vs full -->
+                            <div id="backpack-visual-empty" class="space-y-4">
+                                <div class="w-24 h-24 mx-auto bg-slate-200 rounded-full flex items-center justify-center text-slate-400">
+                                    <i data-lucide="backpack" class="w-12 h-12"></i>
+                                </div>
+                                <p class="text-slate-600 font-bold text-base">התיק שלכם עדיין ריק!</p>
+                                <p class="text-xs text-slate-400 max-w-xs mx-auto">לחצו על הפריטים ברשימה ממול כדי להכניס אותם לילקוט ולראות מה חיוני ומה מיותר.</p>
+                            </div>
+
+                            <div id="backpack-visual-active" class="hidden w-full flex flex-col justify-between h-full">
+                                <div class="flex items-center gap-2 mb-4 pb-2 border-b border-blue-100">
+                                    <i data-lucide="backpack" class="text-blue-600 w-6 h-6"></i>
+                                    <span class="font-bold text-blue-900">בתוך הילקוט שלכם:</span>
+                                </div>
+                                <div id="backpack-packed-list" class="flex flex-wrap gap-2 justify-center my-auto py-4">
+                                    <!-- Dynamic items go here -->
+                                </div>
+                                <div id="backpack-status-msg" class="text-xs p-2.5 bg-blue-100/60 text-blue-800 rounded-lg mt-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right side: Packable items grid -->
+                        <div class="space-y-3">
+                            <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-2">לחצו לאריזה / הוצאה:</h3>
+                            
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="togglePackItem('pencilcase', true)" id="pack-pencilcase" class="pack-btn p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-right transition flex items-center gap-3">
+                                    <span class="text-xl">✏️</span>
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-800">קלמר מצויד</div>
+                                        <div class="text-[10px] text-slate-400">עפרונות, מחק, סרגל</div>
+                                    </div>
+                                </button>
+
+                                <button onclick="togglePackItem('lunchbox', true)" id="pack-lunchbox" class="pack-btn p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-right transition flex items-center gap-3">
+                                    <span class="text-xl">🥪</span>
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-800">קופסת אוכל</div>
+                                        <div class="text-[10px] text-slate-400">כריך פלוס פרי/ירק</div>
+                                    </div>
+                                </button>
+
+                                <button onclick="togglePackItem('water', true)" id="pack-water" class="pack-btn p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-right transition flex items-center gap-3">
+                                    <span class="text-xl">💧</span>
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-800">בקבוק מים</div>
+                                        <div class="text-[10px] text-slate-400">קל לפתיחה ולמילוי</div>
+                                    </div>
+                                </button>
+
+                                <button onclick="togglePackItem('notebooks', true)" id="pack-notebooks" class="pack-btn p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-right transition flex items-center gap-3">
+                                    <span class="text-xl">📚</span>
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-800">מחברות וספרים</div>
+                                        <div class="text-[10px] text-slate-400">בהתאם למערכת בלבד</div>
+                                    </div>
+                                </button>
+
+                                <button onclick="togglePackItem('napkin', true)" id="pack-napkin" class="pack-btn p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-right transition flex items-center gap-3">
+                                    <span class="text-xl">🧼</span>
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-800">מפית לאוכל</div>
+                                        <div class="text-[10px] text-slate-400">לפריסה על השולחן</div>
+                                    </div>
+                                </button>
+
+                                <button onclick="togglePackItem('tissue', true)" id="pack-tissue" class="pack-btn p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-right transition flex items-center gap-3">
+                                    <span class="text-xl">🧻</span>
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-800">טישו קטן וג'ל</div>
+                                        <div class="text-[10px] text-slate-400">להיגיינה אישית</div>
+                                    </div>
+                                </button>
+
+                                <button onclick="togglePackItem('toy', false)" id="pack-toy" class="pack-btn p-3 bg-white hover:bg-rose-50 border border-slate-200 rounded-xl text-right transition flex items-center gap-3">
+                                    <span class="text-xl">🧸</span>
+                                    <div>
+                                        <div class="text-sm font-bold text-rose-700">צעצוע ענק</div>
+                                        <div class="text-[10px] text-slate-400">עלול להיאבד או להפריע</div>
+                                    </div>
+                                </button>
+
+                                <button onclick="togglePackItem('tablet', false)" id="pack-tablet" class="pack-btn p-3 bg-white hover:bg-rose-50 border border-slate-200 rounded-xl text-right transition flex items-center gap-3">
+                                    <span class="text-xl">📱</span>
+                                    <div>
+                                        <div class="text-sm font-bold text-rose-700">טאבלט / מסך</div>
+                                        <div class="text-[10px] text-slate-400">אסור להביא לכיתה א'</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Routine Planner -->
+            <div id="sec-routine" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 card-shadow">
+                    <h2 class="text-2xl font-black text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="p-2 bg-indigo-50 text-indigo-600 rounded-xl"><i data-lucide="clock" class="w-6 h-6"></i></span>
+                        בניית שגרת יום בריאה
+                    </h2>
+                    <p class="text-sm text-slate-500 mb-6">
+                        שגרה מסודרת וצפויה מעניקה לילדים המון ביטחון ומפחיתה חרדות בבוקר. בחרו את שעות היום כדי לתכנן יחד:
+                    </p>
+
+                    <!-- Toggle Button for Morning vs Night -->
+                    <div class="flex justify-center mb-8">
+                        <div class="bg-slate-100 p-1 rounded-xl inline-flex gap-1 border border-slate-200">
+                            <button id="btn-routine-morning" onclick="toggleRoutineTime('morning')" class="py-2 px-5 rounded-lg text-sm font-bold transition flex items-center gap-2 bg-white text-blue-600 shadow-sm">
+                                <i data-lucide="sun" class="w-4 h-4 text-amber-500"></i> שגרת בוקר (לפני הלימודים)
+                            </button>
+                            <button id="btn-routine-evening" onclick="toggleRoutineTime('evening')" class="py-2 px-5 rounded-lg text-sm font-bold transition flex items-center gap-2 text-slate-600">
+                                <i data-lucide="moon" class="w-4 h-4 text-indigo-500"></i> שגרת ערב (כהכנה למחר)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Morning Routine Timeline -->
+                    <div id="routine-morning-content" class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-amber-50/50 border border-amber-100">
+                            <div class="bg-amber-100 text-amber-700 font-bold p-2.5 rounded-xl text-sm min-w-[55px] text-center">07:00</div>
+                            <div>
+                                <h4 class="font-bold text-slate-950 text-base">השכמה רגועה וחיובית</h4>
+                                <p class="text-sm text-slate-600">העירו את הילדים עם מוזיקה נעימה או חיבוק. השאירו מספיק זמן כדי למנוע לחץ של "מהר, ממהרים!".</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-amber-50/50 border border-amber-100">
+                            <div class="bg-amber-100 text-amber-700 font-bold p-2.5 rounded-xl text-sm min-w-[55px] text-center">07:20</div>
+                            <div>
+                                <h4 class="font-bold text-slate-950 text-base">התארגנות אישית</h4>
+                                <p class="text-sm text-slate-600">צחצוח שיניים, שטיפת פנים, ולבישת בגדים (מומלץ לבחור את הבגדים ביחד בערב שלפני).</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-amber-50/50 border border-amber-100">
+                            <div class="bg-amber-100 text-amber-700 font-bold p-2.5 rounded-xl text-sm min-w-[55px] text-center">07:45</div>
+                            <div>
+                                <h4 class="font-bold text-slate-950 text-base">ארוחת בוקר קלה</h4>
+                                <p class="text-sm text-slate-600">ארוחה קטנה (כוס מילקשייק פרי, פרוסה עם משהו, או דגנים) כדי להניע את האנרגיה בבוקר.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-amber-50/50 border border-amber-100">
+                            <div class="bg-amber-100 text-amber-700 font-bold p-2.5 rounded-xl text-sm min-w-[55px] text-center">08:00</div>
+                            <div>
+                                <h4 class="font-bold text-slate-950 text-base">יוצאים לדרך עם חיוך!</h4>
+                                <p class="text-sm text-slate-600">הקפידו להגיע כמה דקות לפני הצלצול כדי לאפשר פרידה נעימה ולא לחוצה בשער בית הספר.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Evening Routine Timeline -->
+                    <div id="routine-evening-content" class="hidden space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+                            <div class="bg-indigo-100 text-indigo-700 font-bold p-2.5 rounded-xl text-sm min-w-[55px] text-center">18:30</div>
+                            <div>
+                                <h4 class="font-bold text-slate-950 text-base">אריזת התיק ובחירת לבוש</h4>
+                                <p class="text-sm text-slate-600">מסתכלים ביחד במערכת השעות, מסדרים את הקלמר והמחברות, ומכינים את בגדי המחר על הכיסא.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+                            <div class="bg-indigo-100 text-indigo-700 font-bold p-2.5 rounded-xl text-sm min-w-[55px] text-center">19:30</div>
+                            <div>
+                                <h4 class="font-bold text-slate-950 text-base">ארוחת ערב משפחתית</h4>
+                                <p class="text-sm text-slate-600">זמן מעולה לשיחה קלה. שאלו את הילד: "ממה הכי נהנית היום?" או "מה הדבר הכי מעניין שקרה?".</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+                            <div class="bg-indigo-100 text-indigo-700 font-bold p-2.5 rounded-xl text-sm min-w-[55px] text-center">20:00</div>
+                            <div>
+                                <h4 class="font-bold text-slate-950 text-base">הורדת הילוך ושינה מתוקה</h4>
+                                <p class="text-sm text-slate-600">מקלחת חמה, קריאת סיפור משותף (ללא מסכים!) וכיבוי אורות. ילדים בגיל הזה זקוקים ל-10-11 שעות שינה.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Myth vs Fact Section -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-100 card-shadow">
+                <h2 class="text-2xl font-black text-slate-900 mb-2 flex items-center gap-2">
+                    <span class="p-2 bg-amber-50 text-amber-600 rounded-xl"><i data-lucide="lightbulb" class="w-6 h-6"></i></span>
+                    נרגעים ביחד: מיתוסים מול עובדות
+                </h2>
+                <p class="text-sm text-slate-500 mb-6">
+                    יש הרבה שמועות ודאגות סביב העלייה לכיתה א'. בואו נעשה סדר ונפריך כמה מהמיתוסים המלחיצים ביותר:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    
+                    <!-- Card 1 -->
+                    <div class="border border-slate-100 rounded-2xl p-5 hover:border-blue-100 hover:bg-slate-50/50 transition duration-300">
+                        <div class="flex items-center gap-2 mb-2 text-rose-500 font-bold text-sm">
+                            <i data-lucide="x-circle" class="w-4 h-4"></i> מיתוס:
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-3 text-base">"חובה שהילד ידע לקרוא ולכתוב שוטף כבר ביום הראשון."</h4>
+                        <div class="flex items-center gap-2 mb-2 text-emerald-600 font-bold text-sm border-t border-dashed border-slate-200 pt-3">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i> העובדה המרגיעה:
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            ממש לא! בשביל זה יש מורה וכיתה א'. חשוב שהילד יכיר חלק מהאותיות וידע לזהות את השם שלו, אך הלימוד האמיתי והשיטתי נעשה בבית הספר בצורה מותאמת והדרגתית.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="border border-slate-100 rounded-2xl p-5 hover:border-blue-100 hover:bg-slate-50/50 transition duration-300">
+                        <div class="flex items-center gap-2 mb-2 text-rose-500 font-bold text-sm">
+                            <i data-lucide="x-circle" class="w-4 h-4"></i> מיתוס:
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-3 text-base">"מומלץ לקנות את התיק הכי גדול, כבד ויקר שיש בחנות."</h4>
+                        <div class="flex items-center gap-2 mb-2 text-emerald-600 font-bold text-sm border-t border-dashed border-slate-200 pt-3">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i> העובדה המרגיעה:
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            להפך! ילקוט כיתה א' צריך להיות קל משקל, ארגונומי ומותאם למבנה הגוף של הילד. רוב הספרים והחוברות נשארים בתאים האישיים בבית הספר, כך שאין צורך לסחוב משקלים כבדים.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="border border-slate-100 rounded-2xl p-5 hover:border-blue-100 hover:bg-slate-50/50 transition duration-300">
+                        <div class="flex items-center gap-2 mb-2 text-rose-500 font-bold text-sm">
+                            <i data-lucide="x-circle" class="w-4 h-4"></i> מיתוס:
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-3 text-base">"כל דקה חופשית בחופש הגדול צריכה להיות מוקדשת לתרגול."</h4>
+                        <div class="flex items-center gap-2 mb-2 text-emerald-600 font-bold text-sm border-t border-dashed border-slate-200 pt-3">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i> העובדה המרגיעה:
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            טעות גדולה. הילדים שלכם זקוקים למשחק, מנוחה, חופש וטעינת מצברים. שילוב של תרגול קליל דרך משחקי קופסה, קריאת סיפורים משותפת ושיחות יומיומיות מועיל פי כמה מדפי עבודה משעממים.
+                        </p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="border border-slate-100 rounded-2xl p-5 hover:border-blue-100 hover:bg-slate-50/50 transition duration-300">
+                        <div class="flex items-center gap-2 mb-2 text-rose-500 font-bold text-sm">
+                            <i data-lucide="x-circle" class="w-4 h-4"></i> מיתוס:
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-3 text-base">"אם הילד מתרגש או חושש, זה סימן שהוא עדיין לא מוכן."</h4>
+                        <div class="flex items-center gap-2 mb-2 text-emerald-600 font-bold text-sm border-t border-dashed border-slate-200 pt-3">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i> העובדה המרגיעה:
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            התרגשות, חשש ואפילו פחד הם רגשות טבעיים לחלוטין לקראת שינוי כה משמעותי! חבקו את הרגשות הללו, תנו להם מקום ושקפו לילד שזה בסדר גמור להרגיש ככה ושאתם תמיד שם איתו.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Parent Tip Box -->
+            <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-150 p-6 rounded-3xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 bg-emerald-500/10 w-24 h-24 rounded-full -translate-x-6 -translate-y-6"></div>
+                <div class="flex items-start gap-4">
+                    <span class="p-3 bg-emerald-500 text-white rounded-2xl shrink-0"><i data-lucide="heart" class="w-6 h-6"></i></span>
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 text-lg mb-1">טיפ זהב מאיתנו ליום הראשון</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                            ביום הראשון ללימודים, השתדלו לשלוט בהתרגשות ובחששות שלכם ליד הילד. הילדים קוראים אותנו כמו ספר פתוח ומחקים את התחושות שלנו. הראו להם שאתם סומכים עליהם, חבקו אותם חזק בשער בית הספר, היפרדו בחיוך גדול ואמרו: "אני יודע/ת שתהיה לך חוויה נהדרת, ואני מחכה לשמוע הכל כשאחזור לקחת אותך!".
+                        </p>
+                        <span class="text-xs font-bold text-emerald-800">שתהיה לכולנו שנת לימודים מוצלחת, בריאה ומאושרת! 🍀</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 border-t border-slate-200 pt-8 text-center text-xs text-slate-400">
+        <p>© כל הזכויות שמורות - לקראת כיתה א' באהבה ובהצלחה</p>
+    </footer>
+
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // State variables
+        let packedItems = {
+            pencilcase: false,
+            lunchbox: false,
+            water: false,
+            notebooks: false,
+            napkin: false,
+            tissue: false,
+            toy: false,
+            tablet: false
+        };
+
+        const itemLabels = {
+            pencilcase: { name: 'קלמר מצויד', emoji: '✏️', required: true },
+            lunchbox: { name: 'קופסת אוכל', emoji: '🥪', required: true },
+            water: { name: 'בקבוק מים', emoji: '💧', required: true },
+            notebooks: { name: 'מחברות וספרים', emoji: '📚', required: true },
+            napkin: { name: 'מפית לאוכל', emoji: '🧼', required: true },
+            tissue: { name: 'טישו וג\'ל', emoji: '🧻', required: true },
+            toy: { name: 'צעצוע ענק', emoji: '🧸', required: false },
+            tablet: { name: 'טאבלט / מסך', emoji: '📱', required: false }
+        };
+
+        // Switch Tabs logic
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Remove active classes from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('text-slate-500', 'hover:bg-slate-50');
+            });
+
+            // Show current active content
+            document.getElementById('sec-' + tabId).classList.remove('hidden');
+            // Add active class to clicked button
+            document.getElementById('tab-' + tabId).classList.add('bg-blue-600', 'text-white');
+            document.getElementById('tab-' + tabId).classList.remove('text-slate-500', 'hover:bg-slate-50');
+        }
+
+        // Backpack packing game logic
+        function togglePackItem(itemId, isRequired) {
+            packedItems[itemId] = !packedItems[itemId];
+            
+            const btn = document.getElementById('pack-' + itemId);
+            if (packedItems[itemId]) {
+                // If added
+                if (isRequired) {
+                    btn.classList.remove('bg-white', 'hover:bg-slate-50', 'border-slate-200');
+                    btn.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+                } else {
+                    btn.classList.remove('bg-white', 'hover:bg-rose-50', 'border-slate-200');
+                    btn.classList.add('bg-rose-100', 'border-rose-300', 'text-rose-800');
+                }
+            } else {
+                // If removed
+                btn.classList.remove('bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'bg-rose-100', 'border-rose-300', 'text-rose-800');
+                btn.classList.add('bg-white', 'border-slate-200');
+            }
+
+            renderBackpack();
+            updateProgress();
+        }
+
+        function renderBackpack() {
+            const emptyVisual = document.getElementById('backpack-visual-empty');
+            const activeVisual = document.getElementById('backpack-visual-active');
+            const packedList = document.getElementById('backpack-packed-list');
+            const statusMsg = document.getElementById('backpack-status-msg');
+
+            // Find all packed items
+            const activeItems = Object.keys(packedItems).filter(key => packedItems[key]);
+
+            if (activeItems.length === 0) {
+                emptyVisual.classList.remove('hidden');
+                activeVisual.classList.add('hidden');
+                return;
+            }
+
+            emptyVisual.classList.add('hidden');
+            activeVisual.classList.remove('hidden');
+
+            // Clear old items
+            packedList.innerHTML = '';
+
+            activeItems.forEach(key => {
+                const item = itemLabels[key];
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold ${item.required ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-rose-100 text-rose-800 border border-rose-200'}`;
+                itemDiv.innerHTML = `<span>${item.emoji}</span> <span>${item.name}</span>`;
+                packedList.appendChild(itemDiv);
+            });
+
+            // Analyze contents
+            const hasRequired = Object.keys(packedItems).some(key => packedItems[key] && itemLabels[key].required);
+            const hasNotRequired = Object.keys(packedItems).some(key => packedItems[key] && !itemLabels[key].required);
+            const missingRequired = Object.keys(packedItems).some(key => !packedItems[key] && itemLabels[key].required);
+
+            if (hasNotRequired) {
+                statusMsg.innerHTML = "⚠️ <strong>שימו לב:</strong> שמתם בתיק דברים שעלולים להכביד עליו או להפריע במהלך השיעור (כמו צעצוע או טאבלט). מומלץ להשאירם בבית.";
+                statusMsg.className = "text-xs p-2.5 bg-amber-100/80 text-amber-800 rounded-lg mt-4 text-right";
+            } else if (missingRequired) {
+                statusMsg.innerHTML = "👍 התיק נראה נקי, אך עדיין חסרים בו כמה דברים הכרחיים (כמו קלמר, מים או אוכל)!";
+                statusMsg.className = "text-xs p-2.5 bg-blue-100/60 text-blue-800 rounded-lg mt-4 text-right";
+            } else {
+                statusMsg.innerHTML = "🎉 מעולה! התיק מושלם ומכיל רק את הדברים הנכונים והנחוצים ביותר ליום הראשון!";
+                statusMsg.className = "text-xs p-2.5 bg-emerald-100 text-emerald-800 rounded-lg mt-4 text-right";
+            }
+        }
+
+        // Toggle Routine Content (Morning vs Night)
+        function toggleRoutineTime(time) {
+            const morningBtn = document.getElementById('btn-routine-morning');
+            const eveningBtn = document.getElementById('btn-routine-evening');
+            const morningContent = document.getElementById('routine-morning-content');
+            const eveningContent = document.getElementById('routine-evening-content');
+
+            if (time === 'morning') {
+                morningBtn.className = "py-2 px-5 rounded-lg text-sm font-bold transition flex items-center gap-2 bg-white text-blue-600 shadow-sm";
+                eveningBtn.className = "py-2 px-5 rounded-lg text-sm font-bold transition flex items-center gap-2 text-slate-600";
+                morningContent.classList.remove('hidden');
+                eveningContent.classList.add('hidden');
+            } else {
+                eveningBtn.className = "py-2 px-5 rounded-lg text-sm font-bold transition flex items-center gap-2 bg-white text-indigo-600 shadow-sm";
+                morningBtn.className = "py-2 px-5 rounded-lg text-sm font-bold transition flex items-center gap-2 text-slate-600";
+                eveningContent.classList.remove('hidden');
+                morningContent.classList.add('hidden');
+            }
+        }
+
+        // Update overall Progress logic
+        function updateProgress() {
+            // Checklist total
+            const totalCheckboxes = document.querySelectorAll('.checklist-checkbox').length;
+            const checkedCheckboxes = document.querySelectorAll('.checklist-checkbox:checked').length;
+
+            // Backpack game total (Let's count required items packed vs not packed)
+            const requiredItems = Object.keys(itemLabels).filter(key => itemLabels[key].required);
+            const packedRequiredCount = requiredItems.filter(key => packedItems[key]).length;
+
+            // Calculate overall percentage
+            // Total factors: Checkboxes (12) + Required Backpack Items (6) = 18 actions total
+            const totalActions = totalCheckboxes + requiredItems.length;
+            const completedActions = checkedCheckboxes + packedRequiredCount;
+            
+            const percent = Math.round((completedActions / totalActions) * 100);
+
+            // Update UI elements
+            document.getElementById('progress-percent').innerText = percent + '%';
+            document.getElementById('progress-bar').style.width = percent + '%';
+
+            // Custom message based on progress
+            const msgEl = document.getElementById('progress-message');
+            if (percent === 0) {
+                msgEl.innerText = "צעד ראשון קטן! בואו נתחיל לסמן משימות.";
+                msgEl.className = "p-3 bg-amber-50 rounded-xl border border-amber-100 text-sm text-amber-800 text-center font-medium";
+            } else if (percent < 30) {
+                msgEl.innerText = "יופי! התחלתם את ההכנות. צעד אחר צעד.";
+                msgEl.className = "p-3 bg-blue-50 rounded-xl border border-blue-100 text-sm text-blue-800 text-center font-medium";
+            } else if (percent < 70) {
+                msgEl.innerText = "מצוין! חצי דרך כבר מאחוריכם. אתם נהדרים!";
+                msgEl.className = "p-3 bg-indigo-50 rounded-xl border border-indigo-100 text-sm text-indigo-800 text-center font-medium";
+            } else if (percent < 100) {
+                msgEl.innerText = "כמעט מוכנים לגמרי! עוד כמה סימונים קטנים וזהו.";
+                msgEl.className = "p-3 bg-teal-50 rounded-xl border border-teal-100 text-sm text-teal-800 text-center font-medium";
+            } else {
+                msgEl.innerText = "💯 אתם מוכנים לחלוטין! הילקוט ארוז והלב רגוע. שיהיה המון בהצלחה!";
+                msgEl.className = "p-3 bg-emerald-100 rounded-xl border border-emerald-200 text-sm text-emerald-800 text-center font-bold animate-pulse";
+            }
+        }
+
+        // Reset all fields
+        function resetAllProgress() {
+            if (confirm("האם לאפס את כל המשימות והפריטים שסימנתם?")) {
+                // Reset checkboxes
+                document.querySelectorAll('.checklist-checkbox').forEach(box => {
+                    box.checked = false;
+                });
+
+                // Reset backpack
+                Object.keys(packedItems).forEach(key => {
+                    packedItems[key] = false;
+                    const btn = document.getElementById('pack-' + key);
+                    btn.className = "pack-btn p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-right transition flex items-center gap-3";
+                });
+
+                renderBackpack();
+                updateProgress();
+            }
+        }
+    </script>
+</body>
+</html>
